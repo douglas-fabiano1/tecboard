@@ -3,7 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      id="favicon"
+      rel="icon"
+      href="favicon-tecboard-roxo.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="css/style.css" />
     <title>Tecboard</title>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <img id="logo" src="img/logo-tecboard-branco.png" alt="Tecboard" />
+
+      <button type="button" id="theme-toggle" aria-label="Ativar tema claro">
+        <img id="theme-icon" src="img/moon.svg" alt="" />
+      </button>
+    </header>
+
+    <main>
+      <section>
+        <h1><span>Fique de olho</span> no que importa</h1>
+        <p>
+          Monitoramento em tempo real com alertas inteligentes para sua
+          aplicação nunca sair do ar sem você saber.
+        </p>
+        <a href="#">Testar versão demo</a>
+        <picture>
+          <source
+            media="(min-width: 64rem)"
+            srcset="img/celulares-sobrepostos-desktop.png"
+          />
+          <img
+            class="imagem-destaque"
+            src="img/celulares-sobrepostos-mobile.png"
+            alt="Dois celulares pretos sobrepostos, com uma sombra roxa sob eles."
+          />
+        </picture>
+      </section>
+    </main>
+
+    <script src="js/index.js"></script>
+  </body>
 </html>

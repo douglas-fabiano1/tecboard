@@ -1,0 +1,301 @@
+/* ========== 1. FONTES ========== */
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/Unbounded-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ========== 2. RESET ========== */
+/* Reset CSS de Eric Meyer - versão reduzida */
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ========== 3. CORES E TEMAS ========== */
+:root {
+  --bg: #0e1014;
+  --color: #ffffff;
+  --roxo-destaque: #9747ff;
+  --roxo-hover: #8233e8;
+}
+
+.light-theme {
+  --bg: #ffffff;
+  --color: #0e1014;
+
+  p span {
+    color: green;
+  }
+}
+
+/* ========== 4. BASE ========== */
+html {
+  background-color: var(--bg);
+  color: var(--color);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ========== 5. LAYOUT (celular) ========== */
+header,
+main {
+  padding: 1.25rem 1rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: 2rem;
+
+  h1 {
+    font-family: "Unbounded", sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+    overflow-wrap: anywhere;
+
+    span {
+      color: var(--roxo-destaque);
+    }
+  }
+
+  p {
+    font-size: 1.125rem;
+    text-align: center;
+
+    span {
+      color: greenyellow;
+    }
+  }
+
+  a {
+    background: var(--roxo-destaque);
+    color: #ffffff;
+    font-size: 1.125rem;
+    text-decoration: none;
+    margin: 2.5rem 0; /* distância do texto e da imagem */
+    padding: 0.75em 1.5em; /* respiro dentro do botão */
+    border-radius: 2.25rem;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--roxo-hover);
+    }
+  }
+}
+
+/* ========== 6. COMPONENTES ========== */
+#logo {
+  width: 7.5rem;
+}
+
+picture {
+  display: block;
+  width: 100%;
+}
+
+.imagem-destaque {
+  display: block;
+  width: 100%;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+
+  &:hover #theme-icon {
+    transform: rotate(20deg);
+  }
+}
+
+#theme-icon {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  transition: transform 0.3s ease;
+}
+
+/* ========== 7. ACESSIBILIDADE ========== */
+a:focus-visible,
+#theme-toggle:focus-visible {
+  outline: 0.1875rem solid var(--color);
+  outline-offset: 0.25rem;
+}
+
+/* ========== 8. MEDIA QUERIES ========== */
+/* Tablet: a partir de 768px */
+@media (min-width: 48rem) {
+  header,
+  main {
+    padding-inline: 2rem;
+  }
+
+  section {
+    width: 40rem;
+    padding-top: 3rem;
+
+    h1 {
+      font-size: 3.25rem;
+    }
+
+    p,
+    a {
+      font-size: 1.25rem;
+    }
+  }
+
+  #logo {
+    width: 10rem;
+  }
+}
+
+/* Desktop: a partir de 1024px */
+@media (min-width: 64rem) {
+  header,
+  main {
+    padding-inline: 2.5rem;
+  }
+
+  section {
+    width: 49.5rem;
+    padding-top: 3.75rem;
+
+    h1 {
+      font-size: 4rem;
+    }
+
+    p,
+    a {
+      font-size: 1.5rem;
+    }
+
+    img {
+      display: block;
+      width: 49.5rem;
+      height: 28rem;
+      margin: 0 auto;
+    }
+  }
+
+  #logo {
+    width: 12.5rem;
+  }
+}
